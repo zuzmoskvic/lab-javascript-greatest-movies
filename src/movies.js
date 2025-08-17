@@ -1,77 +1,118 @@
-// Iteration 1: All directors? - Get the array of all directors.
-// _Bonus_: It seems some of the directors had directed multiple movies so they will pop up multiple times in the array of directors.
-// How could you "clean" a bit this array and make it unified (without duplicates)?
+// ### Iteration 1: All directors
 
-function getAllDirectors(moviesArray) {
-    const newArray = moviesArray.map(element => element.director);
-    
-    /*const newArray = moviesArray.map(function(element) {
-        if (newArray.includes(element.director)=== false){
-            return element.director;
-        }
-    }
-    )*/
+// We need to get the array of all directors. Since this is a warm up, we will give you a hint: you have to _map_ through the array of movies and get all the directors into one array as a final result. Go ahead and create a function named `getAllDirectors()` that receives an array of movies as an argument and returns a new (_mapped_) array.
 
-    return newArray;
-}
+// <br>
 
-// Iteration 2: Steven Spielberg. The best? - How many drama movies did STEVEN SPIELBERG direct?
-function howManyMovies(moviesArray) {
-    let spielbergCount =0;
-    moviesArray.filter(element => {
-        if (element.director === "Steven Spielberg" && element.genre.includes("Drama")){
-            spielbergCount++}
-    })
-    return spielbergCount;
-}
+// #### Bonus - Iteration 1.1: _Clean_ the array of directors
 
-// Iteration 3: All scores average - Get the average of all scores with 2 decimals
-function scoresAverage(moviesArray) {
-    if (moviesArray.length === 0) {return 0};
+// It seems some of the directors had directed multiple movies so they will pop up multiple times in the array of directors. How could you "clean" a bit this array and make it unified (meaning, without duplicates)? _Don't prioritize the bonus part now, you can come back to it when you are done with the mandatory iterations._ :wink:
 
-    const totalReviews = moviesArray.reduce((acc, element) => {
-        if (element.score === "" || element.score === undefined) {return acc + 0}
-        else {return acc + element.score};
-    }, 0);
+// <br>
 
-    const averageReviews = totalReviews / moviesArray.length;
-    return Math.round(averageReviews*100)/100;
-}
+// ### Iteration 2: Steven Spielberg. The best?
 
-// Iteration 4: Drama movies - Get the average of Drama Movies
-function dramaMoviesScore(moviesArray) {
-    const dramaArray = moviesArray.filter(element => element.genre.includes("Drama"));
-    return scoresAverage(dramaArray);
-}
+// One of the most famous directors in cinema is **[Steven Spielberg](https://en.wikipedia.org/wiki/Steven_Spielberg)**, and he has some really awesome drama movies that are on our list, but we want to know how many of them are there.
 
-// Iteration 5: Ordering by year - Order by year, ascending (in growing order)
-function orderByYear(moviesArray) {
-    const sortedArray = [...moviesArray].sort((a,b) => {
-        if (a.year !== b.year) {return a.year-b.year}
-        if (a.year === b.year) {return a.title.localeCompare(b.title)}});
-    return sortedArray;
-}
+// Go ahead and create a `howManyMovies()` function that receives an array as a parameter and `filter` :eyes: the array so we can have only the **drama** movies where **Steven Spielberg** is the director.
 
-// Iteration 6: Alphabetic Order - Order by title and print the first 20 titles
-function orderAlphabetically(moviesArray){
-    const copyArray = [...moviesArray];
-    const titlesArray = copyArray.map(movie => movie.title);
-    let sortedArray = titlesArray.sort();
-    return sortedArray.length < 20 ? sortedArray : sortedArray.splice(0, 20)
-}
+// <br>
+
+// ### Iteration 3: All scores average
+
+// These are the best movies based on their scores, so supposedly all of them have a remarkable score. In this iteration, we want to know the average score of all of them and display it on the console. Create a `scoresAverage()` function that receives an array as a parameter and solves the challenge.
+
+// The score must be returned rounded to 2 decimals!
+
+// **:bulb: Maybe you want to _"reduce"_ the data to a single value. :wink:**
+
+// <br>
+
+// ### Iteration 4: Drama movies
+
+// Drama is the genre that repeats the most on our `array`. Apparently, people love drama! :eyes:
+
+// Create a `dramaMoviesScore()` function that receives an array as a parameter to get the average score of all drama movies! Let's see if it is better than the general average.
+
+// Again, rounded to 2 decimals!
+
+// <br>
+
+// ### Iteration 5: Order by year
+
+// We need to sort the movies in ascending order by their release year. This should be easy using one of the **methods** we have just learned. :wink:
+// Create a function `orderByYear()` that receives an array as a parameter and returns a _new sorted array_.
+
+// ![](https://s3-eu-west-1.amazonaws.com/ih-materials/uploads/upload_3db351079827c0acba42cf1e397dd8a3.gif)
+
+// If two movies have the same year, order them in alphabetical order by their title! :heavy_check_mark:
+
+// :warning: **Important:** Your function should *return a new array*, containing the movies ordered by the year. Your function should not modify (mutate) the original array. You may need to do some research on how to make a "copy" or "clone" an array.
+
+// <br>
+
+// ### Iteration 6: Alphabetic order
+
+// Another popular way to order the movies is to sort them alphabetically using the `title` key. However, in this case, we only need to print the title of the first 20. Easy peasy for an expert like you. :wink:
+
+// Create an `orderAlphabetically()` function, that receives an array and returns an array of the first 20 titles, alphabetically ordered. Return only the title of each movie, and if the array you receive has less than 20 movies, return all of them.
 
 
-// BONUS - Iteration 7: Time Format - Turn duration of the movies from hours to minutes
-function turnHoursToMinutes(moviesArray) {
-    const newArray = JSON.parse(JSON.stringify(moviesArray));
-    
-    newArray.forEach(movie => {
-        let twoElements = movie.duration.split(' '); 
-        let totalMins = parseInt(twoElements[0] || 0) * 60 + (parseInt(twoElements[1]) || 0);
-        movie.duration = totalMins;
-    });
-    return newArray;
-}
 
-// BONUS - Iteration 8: Best yearly score average - Best yearly score average
-function bestYearAvg(moviesArray) {}
+// :warning: **Important:** Your function should *return a new array*, containing movie objects sorted alphabetically. Your function should not modify (mutate) the original array. You may need to do some research on how to make a "copy" or "clone" an array.
+
+// <br>
+
+// ### BONUS - Iteration 7: Time format
+
+// We get the info from the **IMDB** web page, but the duration info was saved in a format that difficult us a lot to compare movies.
+
+// Finding the longest movie is almost impossible using that format, so let's change it!
+
+// - Create a `turnHoursToMinutes()` function that receives an array as a parameter, and with some _magic_ implemented by you - replaces the duration info of each of the movies for its equivalent in minutes. For example:
+
+// ```javascript
+// {
+//   "title": "The Shawshank Redemption",
+//   "year": 1994,
+//   "director": "Frank Darabont",
+//   "duration": "2h 22min",
+//   "genre": ["Crime","Drama"],
+//   "score" :9.3
+// }
+// ```
+
+// Should be:
+
+// ```javascript
+// {
+//   "title": "The Shawshank Redemption",
+//   "year": 1994,
+//   "director": "Frank Darabont",
+//   "duration": 142,
+//   "genre": ["Crime","Drama"],
+//   "score": 9.3
+// }
+// ```
+
+// <br>
+
+// :warning: **Important:** Your function should *return a new array*, containing movie objects with the duration time in minutes. Your function should not modify (mutate) the original array.
+
+// <br>
+
+// ### BONUS - Iteration 8: Best yearly score average
+
+// We always hear so much about classic movies, but we want to know which year has the best average score, so we can declare the **BEST YEAR FOR CINEMA** officially!
+
+// Go ahead and find which year have the best average score for the movies that were released in that year!
+// Create `bestYearAvg()` function that receives an array of movies and gives us an answer to which year was the best year for cinema and what was its average score. The `bestYearAvg()` should return a **string** with the following structure:
+// <br>
+
+// **The best year was \<YEAR\> with an average score of \<RATE\>**
+
+// <br>
+
+// ![](https://s3-eu-west-1.amazonaws.com/ih-materials/uploads/upload_dfc3fe557576abca4dba274e3aabe9a3.gif)
+
+// <br>
