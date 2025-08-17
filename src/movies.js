@@ -2,13 +2,24 @@
 
 // We need to get the array of all directors. Since this is a warm up, we will give you a hint: you have to _map_ through the array of movies and get all the directors into one array as a final result. Go ahead and create a function named `getAllDirectors()` that receives an array of movies as an argument and returns a new (_mapped_) array.
 
-// <br>
+function getAllDirectors(movies){
+    const directors = movies.map(movie => movie.director);
+    return directors;
+}
 
 // #### Bonus - Iteration 1.1: _Clean_ the array of directors
 
 // It seems some of the directors had directed multiple movies so they will pop up multiple times in the array of directors. How could you "clean" a bit this array and make it unified (meaning, without duplicates)? _Don't prioritize the bonus part now, you can come back to it when you are done with the mandatory iterations._ :wink:
 
-// <br>
+function getAllUniqueDirectors(movies){
+    const uniqueDirectors = movies.map(movie => {
+        if (directors.include(movie.director) === false) {
+            return movie.director
+        }
+    });
+    return uniqueDirectors;
+}
+
 
 // ### Iteration 2: Steven Spielberg. The best?
 
@@ -16,7 +27,15 @@
 
 // Go ahead and create a `howManyMovies()` function that receives an array as a parameter and `filter` :eyes: the array so we can have only the **drama** movies where **Steven Spielberg** is the director.
 
-// <br>
+function howManyMovies(array){
+    let numberOfSpielbergDramas = 0;
+    array.filter(movie => {
+         if (movie.genre.includes('Drama') && movie.director === 'Steven Spielberg') {
+            numberOfSpielbergDramas++
+         }
+    }) ;
+    return numberOfSpielbergDramas;
+}
 
 // ### Iteration 3: All scores average
 
@@ -26,7 +45,17 @@
 
 // **:bulb: Maybe you want to _"reduce"_ the data to a single value. :wink:**
 
-// <br>
+function scoresAverage(movies){
+    if (movies.length === 0) {return 0};
+    
+    total = movies.reduce((acc, movie) => {
+        if (movie.score === "" || movie.score === undefined) {return acc + 0}
+        else {return acc + movie.score}
+    },0);
+    average = total/movies.length;
+    
+    return Math.round(average*100)/100;
+}
 
 // ### Iteration 4: Drama movies
 
@@ -36,7 +65,10 @@
 
 // Again, rounded to 2 decimals!
 
-// <br>
+function dramaMoviesScore(movies){
+    const dramaMovies = movies.filter(movie => movie.genre.includes("Drama"));
+    return scoresAverage(dramaMovies);
+}
 
 // ### Iteration 5: Order by year
 
@@ -49,7 +81,6 @@
 
 // :warning: **Important:** Your function should *return a new array*, containing the movies ordered by the year. Your function should not modify (mutate) the original array. You may need to do some research on how to make a "copy" or "clone" an array.
 
-// <br>
 
 // ### Iteration 6: Alphabetic order
 
