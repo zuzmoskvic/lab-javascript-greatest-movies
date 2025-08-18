@@ -1,4 +1,4 @@
-import movies from "./data.js";
+// import movies from "./data.js";
 
 // ### Iteration 1: All directors
 
@@ -83,13 +83,13 @@ function dramaMoviesScore(movies){
 // :warning: **Important:** Your function should *return a new array*, containing the movies ordered by the year. Your function should not modify (mutate) the original array. You may need to do some research on how to make a "copy" or "clone" an array.
 
 function orderByYear(movies){    
-    const orderedMovies = [...movies].sort((a,b) => {
-        return a.year-b.year
+    const orderedMoviesByYear = [...movies].sort((a,b) => {
+        if (a.year !== b.year) { return a.year-b.year };
+        if (a.year === b.year) {return a.title.localeCompare(b.title)}
     });
-    return orderedMovies;
-}
-
-orderByYear(movies);
+    
+    return orderedMoviesByYear;
+};
 
 // ### Iteration 6: Alphabetic order
 
@@ -97,7 +97,12 @@ orderByYear(movies);
 
 // Create an `orderAlphabetically()` function, that receives an array and returns an array of the first 20 titles, alphabetically ordered. Return only the title of each movie, and if the array you receive has less than 20 movies, return all of them.
 
-
+function orderAlphabetically(movies){
+    let titleArray = [];
+    for (let movie of movies) { titleArray.push(movie.title) }
+    const orderedMoviesByAlphabet = titleArray.sort();
+    return orderedMoviesByAlphabet.length < 20 ? orderedMoviesByAlphabet : orderedMoviesByAlphabet.splice(0, 20);
+};
 
 // :warning: **Important:** Your function should *return a new array*, containing movie objects sorted alphabetically. Your function should not modify (mutate) the original array. You may need to do some research on how to make a "copy" or "clone" an array.
 
